@@ -184,6 +184,7 @@ function main() {
     ["metrics", "content/docs/metrics.mdx"],
     ["api-reference", "content/docs/api-reference.mdx"],
     ["migration", "content/docs/migration.mdx"],
+    ["agentgateway", "content/docs/agentgateway.mdx"],
   ];
 
   const toc = ["# opentel-mcp — full documentation text", ""];

@@ -21,12 +21,17 @@ export function Hero() {
             </li>
             <li>
               <Badge variant="outline" className="border-brand/40 text-brand">
+                ui v{PACKAGE.uiVersion}
+              </Badge>
+            </li>
+            <li>
+              <Badge variant="outline" className="border-brand/40 text-brand">
                 PyPI v{PACKAGE.pypiVersion}
               </Badge>
             </li>
             <li>
-              <Badge variant="outline" className="text-muted-foreground">
-                {PACKAGE.downloads} npm downloads
+              <Badge variant="outline" className="text-muted-foreground" asChild>
+                <a href="#milestone">{PACKAGE.downloadsLabel}</a>
               </Badge>
             </li>
           </ul>

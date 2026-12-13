@@ -123,6 +123,10 @@
   .prose-content {
     max-width: 65ch;
   }
+  /* Long identifiers in inline code must wrap on narrow screens. */
+  main :not(pre) > code {
+    overflow-wrap: anywhere;
+  }
   .prose-content :not(pre) > code {
     background-color: var(--muted);
     color: var(--foreground);
@@ -131,6 +135,11 @@
     font-family: var(--font-geist-mono);
     font-size: 0.9em;
   }
+}
+
+/* Set before first paint by BANNER_INIT_SCRIPT (lib/banner.ts). */
+html[data-banner-dismissed] [data-announcement] {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

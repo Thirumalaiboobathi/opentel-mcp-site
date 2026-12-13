@@ -18,6 +18,7 @@ const PYTHON_FACTS = [
   "Error fingerprints identical to JS (shared conformance fixtures)",
   "Same dashboard, via dev mode",
   "0.2.0 adds the security features: tool integrity hashes and pinning, secret leak detection, auth failure counter, sensitive tool audit events",
+  "0.3.0 adds call-time integrity, opt-in caller identity hashing and content detection",
 ] as const;
 
 export function InstallSection() {

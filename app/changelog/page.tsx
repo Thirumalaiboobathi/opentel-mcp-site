@@ -25,6 +25,84 @@ const VERSIONS: {
   note?: React.ReactNode;
 }[] = [
   {
+    version: "0.19.0",
+    title: "Integrity at call time, gateway-ready",
+    href: "blob/main/packages/core/CHANGELOG.md",
+    items: [
+      <>
+        Call-time integrity, on whenever {code("toolIntegrity.enabled")} is:{" "}
+        {code("mcp.tool.definition_hash")} and {code("mcp.tool.pin_status")} on
+        every {code("tools/call")} span, plus unknown-tool,{" "}
+        failed-call and suspected rug pull events.
+      </>,
+      <>
+        Pins can carry {code("pinnedAt")} and a note, giving{" "}
+        {code("mcp.tool.pin_age_ms")} on mismatches. {code("toolIntegrity.pinsFile")}{" "}
+        reads a versioned pins file.
+      </>,
+      <>
+        Opt-in {code("callerIdentity")}: a salted SHA-256 hash on sensitive-call
+        audit events, never the raw identity.
+      </>,
+      <>
+        Opt-in, report-only {code("contentDetection")}: PII and
+        suspicious-pattern types and counts, never the matched text.
+      </>,
+      <>
+        The HTTP {code("traceparent")} header is used when {code("_meta")} has
+        no trace context. See the{" "}
+        <Link href="/docs/agentgateway" className="text-brand hover:underline">
+          agentgateway guide
+        </Link>
+        .
+      </>,
+      <>
+        Changed: dev mode respects {code("OTEL_RESOURCE_ATTRIBUTES")} and{" "}
+        {code("OTEL_SERVICE_NAME")}, and its pins output is now a JSON pins file.
+      </>,
+    ],
+    note: (
+      <Callout variant="warning" title="Upgrade core and ui together">
+        The security panels in opentel-mcp-ui {PACKAGE.uiVersion} need core{" "}
+        {PACKAGE.version}.
+      </Callout>
+    ),
+  },
+  {
+    version: "0.5.0 (opentel-mcp-ui)",
+    title: "Security panel",
+    href: "blob/main/packages/ui/CHANGELOG.md",
+    items: [
+      <>
+        Security panel for core {PACKAGE.version}: suspected rug pull events,
+        calls by pin status, definition hashes grouped by instance, pin age,
+        caller hash prefixes, and PII / suspicious-pattern types and counts.
+        Read-only.
+      </>,
+      <>
+        Requires {code("opentel-mcp")} ^{PACKAGE.version} for the new panels, so
+        upgrade both together. Older cores show fewer sections.
+      </>,
+    ],
+  },
+  {
+    version: "0.3.0 (Python, PyPI)",
+    title: "Parity with core 0.19.0",
+    href: "blob/main/packages/python/CHANGELOG.md",
+    items: [
+      <>
+        Call-time integrity, pins files, {code("caller_identity")} and{" "}
+        {code("content_detection")}, matching the Node.js behavior. Detection
+        only; no tool arguments or results are recorded.
+      </>,
+      <>
+        HTTP {code("traceparent")} header fallback. This path is unit-tested
+        only.
+      </>,
+      <>Dev mode adds a random {code("service.instance.id")} when none is set.</>,
+    ],
+  },
+  {
     version: "0.18.1",
     date: "2026-11-07",
     href: "releases",
@@ -59,10 +137,6 @@ const VERSIONS: {
           GitHub releases
         </a>
         .
-      </>,
-      <>
-        Planned, not released: v0.19 — per-call integrity checks, a
-        suspected-rug-pull event, and pin age.
       </>,
     ],
   },
@@ -633,7 +707,7 @@ export default function ChangelogPage() {
             description: `Version history for ${PACKAGE.name}.`,
             path: PATH,
             datePublished: "2026-07-26",
-            dateModified: "2026-07-29",
+            dateModified: "2026-12-13",
           }),
           buildBreadcrumbListSchema([
             { name: "Home", path: "/" },

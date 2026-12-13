@@ -37,6 +37,12 @@ not the *spec*.
 
 ## Current Phase
 
+v0.19 content + 25,000+ npm downloads milestone added (2026-12-13),
+on branch `site-v0.19-fresh`, not pushed. Versions and download figure live in `lib/constants.ts`;
+chart data in `lib/milestones.ts`. Do not deploy before core 0.19.0,
+ui 0.5.0 and Python 0.3.0 are published. `content/docs/agentgateway.mdx`
+is a copy of the library repo's guide; re-copy it if that changes.
+
 Phase 5 (content) is complete — all 12 pages shipped (flagship +
 Batch A/B/C), zero remaining `VERIFY` comments, zero remaining
 `SITE_REPO_URL`/other-resolved placeholders (3 author-contact

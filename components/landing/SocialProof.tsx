@@ -51,7 +51,7 @@ export function SocialProof() {
           <Card size="sm">
             <CardContent className="flex items-center justify-between gap-2">
               <span className="text-sm text-muted-foreground">
-                npm downloads (weekly)
+                npm downloads (weekly, live)
               </span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
