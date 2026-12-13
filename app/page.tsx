@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { ComparisonTable } from "@/components/landing/ComparisonTable";
 import { CTA } from "@/components/landing/CTA";
-import { DownloadsMilestone } from "@/components/landing/DownloadsMilestone";
+import { Milestone } from "@/components/landing/Milestone";
 import { Features } from "@/components/landing/Features";
 import { Hero } from "@/components/landing/Hero";
 import { HowItWorks } from "@/components/landing/HowItWorks";
@@ -10,6 +10,7 @@ import { InstallSection } from "@/components/landing/InstallSection";
 import { ProblemStatement } from "@/components/landing/ProblemStatement";
 import { SocialProof } from "@/components/landing/SocialProof";
 import { TrustBar } from "@/components/landing/TrustBar";
+import { WhatsNew } from "@/components/landing/WhatsNew";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faq } from "@/.velite";
 import { PACKAGE } from "@/lib/constants";
@@ -38,7 +39,7 @@ const homepageFaqItems = faq.items.filter((item) =>
 
 export const metadata: Metadata = buildMetadata({
   title: `${PACKAGE.name} — OpenTelemetry for MCP silent failures`,
-  description: `${PACKAGE.name} is a Node.js OpenTelemetry instrumentation library for Model Context Protocol servers. It detects CallToolResult.isError silent failures other libraries miss.`,
+  description: `${PACKAGE.downloadsLabel}. OpenTelemetry for MCP servers: catches CallToolResult.isError silent failures. It detects, never blocks.`,
   path: "/",
 });
 
@@ -77,13 +78,14 @@ export default function Home() {
         ]}
       />
       <Hero />
-      <DownloadsMilestone />
       <TrustBar />
+      <WhatsNew />
       <ProblemStatement />
       <Features />
       <HowItWorks />
       <ComparisonTable />
       <InstallSection />
+      <Milestone />
       <SocialProof />
       <CTA />
     </>

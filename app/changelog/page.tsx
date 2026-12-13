@@ -18,6 +18,95 @@ const code = (text: string) => (
 
 const VERSIONS = [
   {
+    version: "0.19.0",
+    title: "Integrity at call time, gateway-ready",
+    href: "blob/main/packages/core/CHANGELOG.md",
+    items: [
+      <>
+        Call-time integrity, on whenever {code("toolIntegrity.enabled")} is:{" "}
+        {code("mcp.tool.definition_hash")} and {code("mcp.tool.pin_status")} on
+        every {code("tools/call")} span, plus unknown-tool,{" "}
+        failed-call and suspected rug pull events.
+      </>,
+      <>
+        Pins can carry {code("pinnedAt")} and a note, giving{" "}
+        {code("mcp.tool.pin_age_ms")} on mismatches. {code("toolIntegrity.pinsFile")}{" "}
+        reads a versioned pins file.
+      </>,
+      <>
+        Opt-in {code("callerIdentity")}: a salted SHA-256 hash on sensitive-call
+        audit events, never the raw identity.
+      </>,
+      <>
+        Opt-in, report-only {code("contentDetection")}: PII and
+        suspicious-pattern types and counts, never the matched text.
+      </>,
+      <>
+        The HTTP {code("traceparent")} header is used when {code("_meta")} has
+        no trace context. See the{" "}
+        <Link href="/docs/agentgateway" className="text-brand hover:underline">
+          agentgateway guide
+        </Link>
+        .
+      </>,
+      <>
+        Changed: dev mode respects {code("OTEL_RESOURCE_ATTRIBUTES")} and{" "}
+        {code("OTEL_SERVICE_NAME")}, and its pins output is now a JSON pins file.
+      </>,
+    ],
+    note: (
+      <Callout variant="warning" title="Upgrade core and ui together">
+        The security panels in opentel-mcp-ui {PACKAGE.uiVersion} need core{" "}
+        {PACKAGE.version}. Releases 0.11.0 to 0.18.1 are recorded in the{" "}
+        <a
+          href={`${PACKAGE.github}/blob/main/packages/core/CHANGELOG.md`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-brand hover:underline"
+        >
+          repository changelog
+        </a>
+        .
+      </Callout>
+    ),
+  },
+  {
+    version: "0.5.0",
+    pkg: "opentel-mcp-ui",
+    title: "Security panel",
+    href: "blob/main/packages/ui/CHANGELOG.md",
+    items: [
+      <>
+        Security panel for core {PACKAGE.version}: suspected rug pull events,
+        calls by pin status, definition hashes grouped by instance, pin age,
+        caller hash prefixes, and PII / suspicious-pattern types and counts.
+        Read-only.
+      </>,
+      <>
+        Requires {code("opentel-mcp")} ^{PACKAGE.version} for the new panels, so
+        upgrade both together. Older cores show fewer sections.
+      </>,
+    ],
+  },
+  {
+    version: "0.3.0",
+    pkg: "Python",
+    title: "Parity with core 0.19.0",
+    href: "blob/main/packages/python/CHANGELOG.md",
+    items: [
+      <>
+        Call-time integrity, pins files, {code("caller_identity")} and{" "}
+        {code("content_detection")}, matching the Node.js behavior. Detection
+        only; no tool arguments or results are recorded.
+      </>,
+      <>
+        HTTP {code("traceparent")} header fallback. This path is unit-tested
+        only.
+      </>,
+      <>Dev mode adds a random {code("service.instance.id")} when none is set.</>,
+    ],
+  },
+  {
     version: "0.10.0",
     date: "2026-08-11",
     href: "tree/v0.10.0",
@@ -556,7 +645,7 @@ export default function ChangelogPage() {
             description: `Version history for ${PACKAGE.name}.`,
             path: PATH,
             datePublished: "2026-07-26",
-            dateModified: "2026-07-29",
+            dateModified: "2026-12-13",
           }),
           buildBreadcrumbListSchema([
             { name: "Home", path: "/" },
@@ -579,7 +668,7 @@ export default function ChangelogPage() {
 
           <div className="mt-10 flex flex-col gap-12">
             {VERSIONS.map((release) => (
-              <section key={release.version}>
+              <section key={`${"pkg" in release ? release.pkg : "core"}-${release.version}`}>
                 <h2 className="flex flex-wrap items-baseline gap-x-3 text-xl font-semibold tracking-tight text-foreground">
                   <a
                     href={`${PACKAGE.github}/${release.href}`}
@@ -587,14 +676,16 @@ export default function ChangelogPage() {
                     rel="noopener noreferrer"
                     className="font-mono hover:underline"
                   >
-                    v{release.version}
+                    {"pkg" in release ? `${release.pkg} ` : ""}v{release.version}
                   </a>
                   <span className="text-base font-normal text-muted-foreground">
                     {release.title}
                   </span>
-                  <span className="ml-auto text-sm font-normal text-text-tertiary">
-                    {formatDate(release.date)}
-                  </span>
+                  {"date" in release ? (
+                    <span className="ml-auto text-sm font-normal text-text-tertiary">
+                      {formatDate(release.date)}
+                    </span>
+                  ) : null}
                 </h2>
                 <ul className="mt-4 ml-6 list-disc space-y-2 text-muted-foreground">
                   {release.items.map((item, i) => (

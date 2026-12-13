@@ -7,7 +7,7 @@ items:
   - question: "How does opentel-mcp differ from the standard OpenTelemetry Node.js SDK?"
     answer: "The standard OpenTelemetry Node.js SDK has no concept of the MCP protocol and no way to see inside a `CallToolResult` payload — that's true by definition, since it's a general-purpose SDK, not MCP-aware. opentel-mcp adds MCP-specific instrumentation on top of it, including detecting `isError: true` inside successful responses and marking the span `ERROR`."
   - question: "Does opentel-mcp work with fastmcp?"
-    answer: "No — fastmcp (PrefectHQ/fastmcp) is a Python framework, and opentel-mcp is a Node.js package that instruments servers built on either supported JavaScript/TypeScript MCP SDK — `@modelcontextprotocol/sdk` (v1) or `@modelcontextprotocol/server` (v2, v0.10.0+). It can't instrument a Python server directly. The connection between the two projects is narrower: while working on MCP observability, the author found and reported a silent-failure-propagation bug in fastmcp itself (PrefectHQ/fastmcp#4549, fixed in PR #4587) — that's an upstream contribution, not a compatibility claim."
+    answer: "No — fastmcp (PrefectHQ/fastmcp) is a Python framework, and opentel-mcp is a Node.js package that instruments servers built on either supported JavaScript/TypeScript MCP SDK — `@modelcontextprotocol/sdk` (v1) or `@modelcontextprotocol/server` (v2, v0.10.0+). The npm package can't instrument a Python server; for Python MCP servers there is a separate `opentel-mcp` package on PyPI. The connection between the two projects is narrower: while working on MCP observability, the author found and reported a silent-failure-propagation bug in fastmcp itself (PrefectHQ/fastmcp#4549, fixed in PR #4587) — that's an upstream contribution, not a compatibility claim."
   - question: "What is Deep Failure Fingerprinting?"
     answer: "Shipped in v0.4.0, Deep Failure Fingerprinting computes a stable 16-character identifier (SHA-256, truncated) for every thrown error and every `isError: true` result, so repeated occurrences of the same underlying bug group under one fingerprint instead of showing up as unrelated errors. See [Deep Failure Fingerprinting](/docs/deep-fingerprinting)."
   - question: "Does opentel-mcp add high-cardinality labels to my metrics?"
@@ -48,4 +48,13 @@ items:
     answer: "Observability only. `costTracking.budget` (`perSessionUsd`/`perToolUsd`) never blocks a tool call and never throws — crossing a limit only sets `mcp.tool.cost.budget_exceeded: true` and `mcp.tool.cost.budget_scope` on the span. Enforcing the limit is left entirely to whatever consumes that span attribute downstream."
   - question: "How accurate is opentel-mcp's default pricing table?"
     answer: "`DEFAULT_PRICING` was last verified 2026-07-29 and covers 15+ models across five providers as a convenience default, not a maintained price list. Provider pricing changes frequently; production users must override `costTracking.pricingTable` for accurate cost figures."
+  - question: "Is there a Python version of opentel-mcp?"
+    answer: "Yes. `pip install opentel-mcp` installs the Python package (0.3.0), which follows core 0.19.0 for call-time integrity, caller identity hashing and content detection. You bring the `mcp` SDK and your own OpenTelemetry SDK. PyPI downloads are counted separately from npm."
+  - question: "Does opentel-mcp block tampered or suspicious tools?"
+    answer: "No. It detects, never blocks. With `toolIntegrity` enabled, every tool call span carries the definition hash and pin status, and a `mcp.tool.integrity.suspected_rug_pull` event is added when a changed or mismatched definition is followed by a validation or unknown-name failure on the first call. Acting on that signal is up to you."
+  - question: "Does opentel-mcp record who called a tool, or the PII it found?"
+    answer: "Not the raw values. `callerIdentity` is opt-in and records only a salted hash on sensitive-call audit events. `contentDetection` is opt-in and report-only: it records the type and count of PII or suspicious patterns, never the matched text."
+  - question: "Should I upgrade opentel-mcp and opentel-mcp-ui together?"
+    answer: "Yes. The new security panels in `opentel-mcp-ui` 0.5.0 require `opentel-mcp` 0.19.0 or newer within 0.19; with an older core the dashboard simply shows fewer sections."
+
 ---

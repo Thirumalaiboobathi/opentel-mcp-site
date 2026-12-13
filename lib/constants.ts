@@ -4,7 +4,7 @@ export const SITE = {
   url: "https://opentel-mcp-site.pages.dev",
   tagline: "OpenTelemetry for MCP servers that actually catches silent failures.",
   description:
-    "opentel-mcp is a Node.js OpenTelemetry instrumentation library for Model Context Protocol servers. It uniquely detects silent failures — CallToolResult.isError=true inside successful JSON-RPC responses — and marks OpenTelemetry spans as ERROR.",
+    "OpenTelemetry instrumentation for MCP servers, with 25,000+ npm downloads. Flags CallToolResult.isError silent failures; detects, never blocks.",
   // This marketing site's own repo (distinct from PACKAGE.github, which is
   // the npm package's repo), used for "Edit this page on GitHub" links.
   repoUrl: "https://github.com/Thirumalaiboobathi/opentel-mcp-site",
@@ -12,7 +12,14 @@ export const SITE = {
 
 export const PACKAGE = {
   name: "opentel-mcp",
-  version: "0.10.0",
+  version: "0.19.0",
+  uiVersion: "0.5.0",
+  pythonVersion: "0.3.0",
+  nextVersion: "0.20",
+  // npm only. PyPI downloads are counted separately.
+  downloads: 25000,
+  downloadsLabel: "25,000+ npm downloads",
+  pypi: "https://pypi.org/project/opentel-mcp/",
   license: "MIT",
   runtime: "Node.js 20+",
   testCount: 748,
@@ -80,6 +87,9 @@ export const DOCS_NAV = [
   },
   {
     section: "Guides",
-    items: [{ href: "/docs/migration", label: "Migration Guide" }],
+    items: [
+      { href: "/docs/agentgateway", label: "Using agentgateway" },
+      { href: "/docs/migration", label: "Migration Guide" },
+    ],
   },
 ] as const;

@@ -4,10 +4,13 @@
 > (MCP) tool calls. Detects silent failures (CallToolResult.isError=true
 > inside successful JSON-RPC 2.0 responses), attributes LLM cost
 > and token usage per tool call, and groups identical failures
-> with SHA-256-16 fingerprints.
+> with SHA-256-16 fingerprints. It detects, never blocks.
 
 **Author:** Thirumalaiboobathi B
 **License:** MIT
+**Versions:** npm opentel-mcp 0.19.0, opentel-mcp-ui 0.5.0 (upgrade both together), PyPI opentel-mcp 0.3.0
+**Downloads:** 25,000+ npm downloads (PyPI is counted separately)
+**PyPI:** https://pypi.org/project/opentel-mcp/
 **npm:** https://www.npmjs.com/package/opentel-mcp
 **GitHub:** https://github.com/Thirumalaiboobathi/opentel-mcp
 **Site:** https://opentel-mcp-site.pages.dev
@@ -29,6 +32,18 @@
   Streamable HTTP, and what instanceKey (v0.9.0) does — and
   doesn't — fix.
 
+## What's new in 0.19
+
+- Call-time integrity (with toolIntegrity enabled): pin status on every tool
+  call, unknown-tool event, pin age, suspected rug pull event.
+- Opt-in caller identity hash (salted hash, never the raw identity).
+- Opt-in PII and suspicious-pattern detection (type and count only, never
+  the matched text).
+- Versioned pins file format.
+- Python 0.3.0 with matching behavior.
+- Planned for 0.20: pin hot reload, per-caller rate anomalies, classifier
+  improvements.
+
 ## Reference
 
 - [API Reference](https://opentel-mcp-site.pages.dev/docs/api-reference): Real
@@ -44,18 +59,20 @@
 
 - [Getting Started](https://opentel-mcp-site.pages.dev/docs/getting-started):
   Install, initialize, first trace in under 60 seconds.
+- [Using agentgateway](https://opentel-mcp-site.pages.dev/docs/agentgateway):
+  Integration guide, with unverified behavior marked as such.
 - [Migration](https://opentel-mcp-site.pages.dev/docs/migration): Moving from
   raw @opentelemetry/api instrumentation to opentel-mcp.
 
 ## Optional
 
-- [FAQ](https://opentel-mcp-site.pages.dev/faq): 24 developer questions with
+- [FAQ](https://opentel-mcp-site.pages.dev/faq): 28 developer questions with
   answers. Covers SigNoz, Jaeger, Honeycomb, Grafana Tempo,
   Prometheus, cardinality, Node.js versions, LLM cost tracking.
 - [Comparison](https://opentel-mcp-site.pages.dev/comparison): opentel-mcp vs
   raw @opentelemetry/api vs fastmcp built-in instrumentation.
 - [Changelog](https://opentel-mcp-site.pages.dev/changelog): v0.1.0 through
-  v0.10.0 with commit-linked history.
+  v0.19.0, plus opentel-mcp-ui 0.5.0 and Python 0.3.0.
 - [About](https://opentel-mcp-site.pages.dev/about): The author and the origin
   of the project.
 - [Blog](https://opentel-mcp-site.pages.dev/blog): Deep dive on Deep Failure
