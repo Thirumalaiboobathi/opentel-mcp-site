@@ -4,7 +4,7 @@ export const SITE = {
   url: "https://opentel-mcp.dev",
   tagline: "Catch MCP silent failures and tool tampering — in Node.js and Python.",
   description:
-    "opentel-mcp is OpenTelemetry instrumentation for Model Context Protocol servers in Node.js and Python. It detects silent failures (isError inside a 200 OK), tool definition tampering and secret leaks, and marks spans ERROR. It detects, never blocks.",
+    "opentel-mcp is OpenTelemetry instrumentation for Model Context Protocol servers in Node.js and Python. It detects silent failures (isError inside a 200 OK), tool definition tampering and secret leaks, and marks spans ERROR. It detects, never blocks. 25,000+ npm downloads.",
   // This marketing site's own repo (distinct from PACKAGE.github, which is
   // the npm package's repo), used for "Edit this page on GitHub" links.
   repoUrl: "https://github.com/Thirumalaiboobathi/opentel-mcp-site",
@@ -12,12 +12,16 @@ export const SITE = {
 
 export const PACKAGE = {
   name: "opentel-mcp",
-  version: "0.18.1",
-  uiVersion: "0.4.1",
-  pypiVersion: "0.2.0",
+  version: "0.19.0",
+  nextVersion: "0.20",
+  uiVersion: "0.5.0",
+  pypiVersion: "0.3.0",
   pypi: "https://pypi.org/project/opentel-mcp/",
   npmUi: "https://www.npmjs.com/package/opentel-mcp-ui",
-  downloads: "15,000+",
+  // npm only. PyPI downloads are counted separately.
+  downloads: "25,000+",
+  downloadsCount: 25000,
+  downloadsLabel: "25,000+ npm downloads",
   license: "MIT",
   runtime: "Node.js 20+",
   testCount: 748,
@@ -85,6 +89,9 @@ export const DOCS_NAV = [
   },
   {
     section: "Guides",
-    items: [{ href: "/docs/migration", label: "Migration Guide" }],
+    items: [
+      { href: "/docs/agentgateway", label: "Using agentgateway" },
+      { href: "/docs/migration", label: "Migration Guide" },
+    ],
   },
 ] as const;

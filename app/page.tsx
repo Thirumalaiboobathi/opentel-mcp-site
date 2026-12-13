@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { ComparisonTable } from "@/components/landing/ComparisonTable";
 import { CTA } from "@/components/landing/CTA";
-import { DownloadsMilestone } from "@/components/landing/DownloadsMilestone";
+import { Milestone } from "@/components/landing/Milestone";
 import { Features } from "@/components/landing/Features";
 import { Hero } from "@/components/landing/Hero";
 import { HowItWorks } from "@/components/landing/HowItWorks";
@@ -40,7 +40,7 @@ const homepageFaqItems = faq.items.filter((item) =>
 
 export const metadata: Metadata = buildMetadata({
   title: `${PACKAGE.name} — MCP silent failure & tool tampering detection`,
-  description: `OpenTelemetry for MCP servers in Node.js and Python. Detects silent failures (isError in a 200 OK), tool rug-pulls and secret leaks. Detects, never blocks.`,
+  description: `${PACKAGE.downloadsLabel}. OpenTelemetry for MCP servers in Node.js and Python: silent failures, tool rug-pulls, secret leaks. Detects, never blocks.`,
   path: "/",
 });
 
@@ -80,7 +80,6 @@ export default function Home() {
       />
       <Hero />
       <TrustBar />
-      <DownloadsMilestone />
       <SilentFailureCompare />
       <WhatsNew />
       <Features />
@@ -88,6 +87,7 @@ export default function Home() {
       <HowItWorks />
       <ComparisonTable />
       <InstallSection />
+      <Milestone />
       <SocialProof />
       <CTA />
     </>

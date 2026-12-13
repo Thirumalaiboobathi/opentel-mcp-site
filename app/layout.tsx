@@ -3,10 +3,12 @@ import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 
+import { AnnouncementBanner } from "@/components/layout/AnnouncementBanner";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { BANNER_INIT_SCRIPT } from "@/lib/banner";
 import { SITE } from "@/lib/constants";
 import { buildMetadata } from "@/lib/metadata";
 import { buildOrganizationSchema, buildWebSiteSchema } from "@/lib/schema";
@@ -53,6 +55,8 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
+        {/* Runs before first paint so a dismissed banner never flashes or shifts the page. */}
+        <script dangerouslySetInnerHTML={{ __html: BANNER_INIT_SCRIPT }} />
         <JsonLd data={[buildOrganizationSchema(), buildWebSiteSchema()]} />
         <Script
           defer
@@ -69,6 +73,7 @@ export default function RootLayout({
           >
             Skip to content
           </a>
+          <AnnouncementBanner />
           <Header />
           <main id="main-content" className="flex flex-1 flex-col">
             {children}

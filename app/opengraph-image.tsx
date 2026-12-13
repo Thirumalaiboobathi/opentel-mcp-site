@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 import { PACKAGE, SITE } from "@/lib/constants";
 
 export const dynamic = "force-static";
-export const alt = SITE.tagline;
+export const alt = `${PACKAGE.downloadsLabel}. ${SITE.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -45,21 +45,32 @@ export default function OpengraphImage() {
               padding: "4px 14px",
             }}
           >
-            npm v{PACKAGE.version} · PyPI v{PACKAGE.pypiVersion} · {PACKAGE.downloads} downloads
+            npm v{PACKAGE.version} · PyPI v{PACKAGE.pypiVersion}
           </div>
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            fontSize: 56,
-            fontWeight: 600,
-            color: "#f5f5f7",
-            lineHeight: 1.15,
-            letterSpacing: "-0.02em",
-          }}
-        >
-          {SITE.tagline}
+        <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+          <div
+            style={{
+              display: "flex",
+              fontSize: 76,
+              fontWeight: 600,
+              color: "#8b7fd8",
+              letterSpacing: "-0.02em",
+            }}
+          >
+            {PACKAGE.downloadsLabel}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              fontSize: 40,
+              color: "#f5f5f7",
+              lineHeight: 1.2,
+            }}
+          >
+            {SITE.tagline}
+          </div>
         </div>
 
         <div

@@ -7,8 +7,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import { PACKAGE } from "@/lib/constants";
-
 const ITEMS: { icon: LucideIcon; title: string; text: string }[] = [
   {
     icon: Fingerprint,
@@ -43,7 +41,7 @@ export function SecuritySection() {
       <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-5 xl:px-8">
         <div className="lg:col-span-2">
           <p className="text-sm font-medium text-brand">
-            Security observability · v0.18 · Python {PACKAGE.pypiVersion}
+            Security observability · since v0.18 · Python 0.2.0
           </p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             Notice when a tool changes underneath you.

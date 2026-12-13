@@ -1,6 +1,7 @@
 import { PACKAGE } from "@/lib/constants";
 
 const TRUST_ITEMS = [
+  PACKAGE.downloadsLabel,
   "OpenTelemetry",
   "Model Context Protocol",
   PACKAGE.runtime,
@@ -17,7 +18,7 @@ export function TrustBar() {
           {TRUST_ITEMS.map((item) => (
             <li
               key={item}
-              className="font-mono text-xs tracking-wide text-text-tertiary uppercase"
+              className="font-mono text-xs tracking-wide text-muted-foreground uppercase"
             >
               {item}
             </li>
